@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP Protocol — Elite Airport & Security Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --black: #060608;
+    --deep: #0C0C10;
+    --panel: #111116;
+    --border: rgba(201,168,76,0.18);
+    --text: #E8E4DC;
+    --muted: #7A7870;
+    --white: #F5F2EC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: normal;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 48px;
+    background: linear-gradient(to bottom, rgba(6,6,8,0.95), transparent);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(6,6,8,0.97); border-bottom: 1px solid var(--border); }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+    padding: 120px 48px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      linear-gradient(135deg, #060608 0%, #0d0c0f 50%, #060608 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(var(--gold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .hero-line {
+    position: absolute; top: 0; left: 48px;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.25;
+  }
+
+  .hero-content { position: relative; max-width: 900px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid var(--border);
+    padding: 8px 18px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 40px;
+    animation: fadeUp 1s 0.2s both;
+  }
+  .hero-badge::before {
+    content: ''; width: 20px; height: 1px; background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.92;
+    color: var(--white);
+    animation: fadeUp 1s 0.4s both;
+    letter-spacing: 2px;
+  }
+  .hero-title .accent { color: var(--gold); }
+  .hero-title .italic {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(80px, 11vw, 155px);
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--muted);
+    margin: 32px 0 48px;
+    max-width: 500px;
+    line-height: 1.6;
+    animation: fadeUp 1s 0.6s both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    animation: fadeUp 1s 0.8s both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none; cursor: none;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    transition: color 0.3s;
+  }
+  .btn-ghost::after {
+    content: '→'; font-size: 18px; transition: transform 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost:hover::after { transform: translateX(6px); }
+
+  .hero-stats {
+    position: absolute; right: 48px; bottom: 80px;
+    display: flex; flex-direction: column; gap: 32px;
+    animation: fadeLeft 1s 1s both;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--gold);
+    padding: 12px 0;
+    overflow: hidden;
+  }
+  .ticker-inner {
+    display: flex; gap: 80px;
+    animation: ticker 25s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px; letter-spacing: 3px;
+    color: var(--black);
+    display: flex; align-items: center; gap: 20px;
+  }
+  .ticker-item::after { content: '✦'; font-size: 10px; }
+
+  /* SERVICES */
+  .section { padding: 120px 48px; }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 80px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--deep);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: none;
+  }
+  .service-card:hover { background: #14141a; }
+  .service-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px; color: var(--border);
+    line-height: 1; margin-bottom: 16px;
+    transition: color 0.4s;
+  }
+  .service-card:hover .service-num { color: rgba(201,168,76,0.15); }
+
+  .service-icon {
+    font-size: 32px; margin-bottom: 20px;
+  }
+
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400;
+    color: var(--white); margin-bottom: 16px;
+  }
+
+  .service-desc {
+    font-size: 14px; line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .service-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gold); font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; margin-top: 24px;
+    transition: gap 0.3s;
+  }
+  .service-link:hover { gap: 14px; }
+
+  /* BOOKING SECTION */
+  .booking-section {
+    background: var(--deep);
+    padding: 120px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .booking-section::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+
+  .booking-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .booking-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px; font-weight: 300;
+    line-height: 1.1; color: var(--white);
+    margin-bottom: 24px;
+  }
+  .booking-info h2 em { color: var(--gold); font-style: italic; }
+
+  .booking-info p {
+    font-size: 15px; line-height: 1.9;
+    color: var(--muted); margin-bottom: 40px;
+  }
+
+  .booking-features { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .booking-features li {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 14px; color: var(--text);
+  }
+  .booking-features li::before {
+    content: '✦'; color: var(--gold); font-size: 10px; flex-shrink: 0;
+  }
+
+  /* FORM */
+  .booking-form {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 48px;
+    position: relative;
+  }
+
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 3px;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .form-subtitle {
+    font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+  }
+
+  /* STEPS */
+  .form-steps {
+    display: flex; gap: 0; margin-bottom: 40px;
+    border: 1px solid var(--border);
+  }
+  .step-btn {
+    flex: 1; padding: 12px 8px;
+    background: none; border: none;
+    color: var(--muted); font-size: 11px;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: none; transition: all 0.3s;
+    border-right: 1px solid var(--border);
+  }
+  .step-btn:last-child { border-right: none; }
+  .step-btn.active { background: var(--gold); color: var(--black); font-weight: 500; }
+  .step-btn.done { background: rgba(201,168,76,0.1); color: var(--gold); }
+
+  .form-step { display: none; }
+  .form-step.active { display: block; animation: fadeIn 0.4s; }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+    cursor: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--panel); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .service-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .service-option {
+    border: 1px solid var(--border);
+    padding: 16px 14px;
+    cursor: none;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .service-option:hover { border-color: var(--gold); }
+  .service-option.selected { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .service-option input { display: none; }
+  .service-option-icon { font-size: 22px; margin-bottom: 8px; }
+  .service-option-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--text); }
+  .service-option-price { font-size: 11px; color: var(--gold); margin-top: 4px; }
+  .service-option .check {
+    position: absolute; top: 10px; right: 10px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--gold); display: none;
+    align-items: center; justify-content: center;
+    font-size: 10px; color: var(--black); font-weight: bold;
+  }
+  .service-option.selected .check { display: flex; }
+
+  .vehicle-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .vehicle-option {
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: none; transition: all 0.3s;
+  }
+  .vehicle-option:hover { border-color: var(--gold); }
+  .vehicle-option.selected { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+  .vehicle-info { display: flex; align-items: center; gap: 14px; }
+  .vehicle-icon { font-size: 24px; }
+  .vehicle-name { font-size: 14px; color: var(--text); }
+  .vehicle-cap { font-size: 11px; color: var(--muted); }
+  .vehicle-price { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--gold); }
+
+  /* SUMMARY */
+  .order-summary {
+    border: 1px solid var(--border);
+    padding: 20px;
+    margin-bottom: 24px;
+    background: rgba(201,168,76,0.03);
+  }
+  .summary-title {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .summary-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--muted); margin-bottom: 10px;
+  }
+  .summary-row.total {
+    border-top: 1px solid var(--border);
+    margin-top: 12px; padding-top: 12px;
+    color: var(--white); font-weight: 500;
+  }
+  .summary-row span:last-child { color: var(--gold); }
+
+  .btn-form {
+    width: 100%;
+    background: var(--gold); color: var(--black);
+    border: none; padding: 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: none; transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .btn-form:hover { background: var(--gold-light); }
+
+  .btn-back {
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); padding: 14px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    cursor: none; transition: all 0.3s; margin-right: 12px;
+  }
+  .btn-back:hover { border-color: var(--muted); }
+
+  .form-footer { display: flex; align-items: center; justify-content: space-between; }
+
+  /* FLEET */
+  .fleet-section { padding: 120px 48px; background: var(--black); }
+  .fleet-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-top: 80px;
+  }
+  .fleet-card {
+    position: relative; overflow: hidden; cursor: none;
+    aspect-ratio: 4/3;
+    background: var(--panel);
+    border: 1px solid var(--border);
+  }
+  .fleet-card-inner {
+    padding: 40px 32px;
+    height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    background: linear-gradient(to top, rgba(6,6,8,0.95), rgba(6,6,8,0.3));
+    transition: background 0.4s;
+  }
+  .fleet-card:hover .fleet-card-inner { background: linear-gradient(to top, rgba(6,6,8,0.98), rgba(6,6,8,0.5)); }
+  .fleet-emoji { font-size: 56px; position: absolute; top: 32px; right: 32px; opacity: 0.6; }
+  .fleet-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; color: var(--white); margin-bottom: 8px;
+  }
+  .fleet-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .fleet-tag {
+    display: inline-block; margin-top: 16px;
+    border: 1px solid var(--gold); color: var(--gold);
+    padding: 4px 12px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  /* PROCESS */
+  .process-section { padding: 120px 48px; background: var(--deep); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 80px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 32px; left: 10%; right: 10%;
+    height: 1px; background: var(--border);
+    z-index: 0;
+  }
+  .process-step {
+    text-align: center; padding: 0 24px;
+    position: relative; z-index: 1;
+  }
+  .process-dot {
+    width: 64px; height: 64px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px; color: var(--gold);
+    background: var(--deep);
+  }
+  .process-step-title { font-size: 16px; color: var(--white); margin-bottom: 12px; }
+  .process-step-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { padding: 120px 48px; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 80px; }
+  .testimonial {
+    border: 1px solid var(--border); padding: 40px;
+    background: var(--panel); position: relative;
+  }
+  .testimonial::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 100px; color: var(--gold); opacity: 0.2;
+    position: absolute; top: 10px; right: 20px;
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-style: italic;
+    color: var(--text); line-height: 1.7; margin-bottom: 28px;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--black);
+  }
+  .author-name { font-size: 14px; color: var(--white); margin-bottom: 2px; }
+  .author-role { font-size: 12px; color: var(--muted); }
+  .stars { color: var(--gold); font-size: 12px; margin-bottom: 20px; }
+
+  /* CTA STRIP */
+  .cta-strip {
+    background: var(--gold);
+    padding: 80px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px;
+  }
+  .cta-strip h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 4vw, 64px);
+    color: var(--black); letter-spacing: 2px;
+  }
+  .btn-dark {
+    background: var(--black); color: var(--gold);
+    padding: 18px 48px; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: none; white-space: nowrap;
+    transition: all 0.3s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-dark:hover { background: #1a1a1a; }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    padding: 80px 48px 40px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; letter-spacing: 4px; color: var(--gold); margin-bottom: 16px;
+  }
+  .footer-tagline { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 280px; }
+  .footer-contact { margin-top: 28px; display: flex; flex-direction: column; gap: 8px; }
+  .footer-contact a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .footer-contact a:hover { color: var(--gold); }
+  .footer-col-title { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 12px; color: var(--muted); }
+
+  /* SUCCESS */
+  .success-state {
+    display: none; text-align: center; padding: 40px 20px;
+    animation: fadeIn 0.6s;
+  }
+  .success-state.show { display: block; }
+  .success-icon { font-size: 64px; margin-bottom: 20px; }
+  .success-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 3px; color: var(--gold); margin-bottom: 12px;
+  }
+  .success-msg { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .booking-ref {
+    margin: 20px 0; font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; color: var(--white); letter-spacing: 4px;
+  }
+  .booking-ref span { color: var(--gold); }
+
+  /* MOBILE NAV TOGGLE */
+  .nav-mobile-toggle {
+    display: none; background: none; border: none;
+    cursor: none; color: var(--gold); font-size: 24px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeLeft { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* WHATSAPP FLOAT */
+  .whatsapp-float {
+    position: fixed; bottom: 32px; right: 32px; z-index: 200;
+    background: #25D366; color: white;
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; text-decoration: none;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+    transition: transform 0.3s;
+    cursor: none;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+
+  @media (max-width: 968px) {
+    nav { padding: 20px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-mobile-toggle { display: block; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-stats { display: none; }
+    .section { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .booking-layout { grid-template-columns: 1fr; gap: 40px; }
+    .booking-section { padding: 80px 24px; }
+    .fleet-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .process-steps::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .cta-strip { flex-direction: column; text-align: center; padding: 60px 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .service-options { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/2340000000000" class="whatsapp-float" title="Chat on WhatsApp">💬</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">VIP<span>PROTOCOL</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book Now</a>
+  <button class="nav-mobile-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Nigeria's Premier VIP Protocol Service</div>
+    <h1 class="hero-title">
+      ARRIVE IN<br>
+      <span class="italic">Absolute</span><br>
+      AUTHORITY
+    </h1>
+    <p class="hero-sub">White-glove airport pickup, armed escort & concierge security — crafted for those who command the room before they enter it.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Reserve Your Service</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">VIP Clients Served</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Round-the-Clock</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Satisfaction Rate</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-item">Airport Pickup</div>
+    <div class="ticker-item">Armed Escort</div>
+    <div class="ticker-item">Meet & Greet</div>
+    <div class="ticker-item">VIP Lounges</div>
+    <div class="ticker-item">Executive Transfer</div>
+    <div class="ticker-item">Close Protection</div>
+    <div class="ticker-item">Corporate Security</div>
+    <div class="ticker-item">Event Escort</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="ticker-item">Airport Pickup</div>
+    <div class="ticker-item">Armed Escort</div>
+    <div class="ticker-item">Meet & Greet</div>
+    <div class="ticker-item">VIP Lounges</div>
+    <div class="ticker-item">Executive Transfer</div>
+    <div class="ticker-item">Close Protection</div>
+    <div class="ticker-item">Corporate Security</div>
+    <div class="ticker-item">Event Escort</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Elite Services for<br><em>Discerning Principals</em></h2>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">✈️</div>
+      <h3 class="service-title">Airport Meet & Greet</h3>
+      <p class="service-desc">Your dedicated protocol officer meets you at arrivals, handles luggage, navigates immigration clearance, and escorts you to your luxury vehicle — seamlessly.</p>
+      <a href="#booking" class="service-link">Book This →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🛡️</div>
+      <h3 class="service-title">Armed Escort & Protection</h3>
+      <p class="service-desc">Trained ex-servicemen and licensed armed personnel provide discreet close protection throughout your movement within Lagos or interstate.</p>
+      <a href="#booking" class="service-link">Book This →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">🚗</div>
+      <h3 class="service-title">Executive Car Rental</h3>
+      <p class="service-desc">Access our fleet of luxury SUVs, armoured vehicles and executive sedans — each maintained to perfection with professional chauffeurs.</p>
+      <a href="#booking" class="service-link">Book This →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-icon">🏛️</div>
+      <h3 class="service-title">VIP Lounge Access</h3>
+      <p class="service-desc">Fast-track check-in, exclusive lounge access, priority boarding and expedited immigration processing for departing passengers.</p>
+      <a href="#booking" class="service-link">Book This →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-icon">🌍</div>
+      <h3 class="service-title">Interstate & Intercity Escort</h3>
+      <p class="service-desc">End-to-end secure convoy services across state lines — Abuja, Port Harcourt, Enugu and beyond. Your safety doesn't pause at the city limit.</p>
+      <a href="#booking" class="service-link">Book This →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-icon">🎯</div>
+      <h3 class="service-title">Event & Corporate Security</h3>
+      <p class="service-desc">Comprehensive event logistics — VIP arrivals, venue security coordination, dignitary management and executive protection for high-profile gatherings.</p>
+      <a href="#booking" class="service-link">Book This →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-section" id="booking">
+  <div class="booking-layout">
+    <div class="booking-info reveal">
+      <div class="section-label">Reserve Now</div>
+      <h2>Your Journey,<br><em>Our Command</em></h2>
+      <p>Complete our simple booking process and a VIP Protocol coordinator will confirm your reservation within 30 minutes.</p>
+      <ul class="booking-features">
+        <li>Instant confirmation via WhatsApp & Email</li>
+        <li>24/7 dedicated operations centre</li>
+        <li>All airports covered — MMIA, Abuja, PH & more</li>
+        <li>Flexible payment — transfer, cash or card</li>
+        <li>Corporate accounts & retainer packages available</li>
+        <li>100% confidentiality guaranteed</li>
+      </ul>
+    </div>
+
+    <div class="booking-form reveal" id="bookingForm">
+      <div class="form-title">BOOK A SERVICE</div>
+      <div class="form-subtitle">Step-by-step — takes under 3 minutes</div>
+
+      <!-- Steps -->
+      <div class="form-steps">
+        <button class="step-btn active" id="stepBtn1">1 · Service</button>
+        <button class="step-btn" id="stepBtn2">2 · Details</button>
+        <button class="step-btn" id="stepBtn3">3 · Vehicle</button>
+        <button class="step-btn" id="stepBtn4">4 · Confirm</button>
+      </div>
+
+      <!-- STEP 1: Service Type -->
+      <div class="form-step active" id="step1">
+        <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Select Service Type</div>
+        <div class="service-options">
+          <div class="service-option selected" onclick="selectService(this,'Airport Pickup','₦45,000')">
+            <div class="check">✓</div>
+            <div class="service-option-icon">✈️</div>
+            <div class="service-option-label">Airport Pickup</div>
+            <div class="service-option-price">From ₦45,000</div>
+          </div>
+          <div class="service-option" onclick="selectService(this,'Armed Escort','₦80,000')">
+            <div class="check">✓</div>
+            <div class="service-option-icon">🛡️</div>
+            <div class="service-option-label">Armed Escort</div>
+            <div class="service-option-price">From ₦80,000</div>
+          </div>
+          <div class="service-option" onclick="selectService(this,'Car Rental','₦35,000')">
+            <div class="check">✓</div>
+            <div class="service-option-icon">🚗</div>
+            <div class="service-option-label">Car Rental</div>
+            <div class="service-option-price">From ₦35,000</div>
+          </div>
+          <div class="service-option" onclick="selectService(this,'VIP Lounge','₦25,000')">
+            <div class="check">✓</div>
+            <div class="service-option-icon">🏛️</div>
+            <div class="service-option-label">VIP Lounge</div>
+            <div class="service-option-price">From ₦25,000</div>
+          </div>
+          <div class="service-option" onclick="selectService(this,'Interstate Escort','₦150,000')">
+            <div class="check">✓</div>
+            <div class="service-option-icon">🌍</div>
+            <div class="service-option-label">Interstate</div>
+            <div class="service-option-price">From ₦150,000</div>
+          </div>
+          <div class="service-option" onclick="selectService(this,'Event Security','₦200,000')">
+            <div class="check">✓</div>
+            <div class="service-option-icon">🎯</div>
+            <div class="service-option-label">Event Security</div>
+            <div class="service-option-price">From ₦200,000</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Airport / Location</label>
+          <select id="airport">
+            <option value="">Select airport or location</option>
+            <option>Murtala Muhammed Intl Airport (Lagos)</option>
+            <option>Nnamdi Azikiwe Intl Airport (Abuja)</option>
+            <option>Port Harcourt Intl Airport</option>
+            <option>Mallam Aminu Kano Intl Airport</option>
+            <option>Other / Custom Location</option>
+          </select>
+        </div>
+        <button class="btn-form" onclick="goToStep(2)">Continue → Select Details</button>
+      </div>
+
+      <!-- STEP 2: Trip Details -->
+      <div class="form-step" id="step2">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="+234 000 000 0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="your@email.com">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Service Date</label>
+            <input type="date" id="serviceDate">
+          </div>
+          <div class="form-group">
+            <label>Arrival / Pickup Time</label>
+            <input type="time" id="serviceTime">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Flight Number (if applicable)</label>
+            <input type="text" id="flightNum" placeholder="e.g. ET 912">
+          </div>
+          <div class="form-group">
+            <label>Number of Passengers</label>
+            <select id="pax">
+              <option>1 Passenger</option>
+              <option>2 Passengers</option>
+              <option>3 Passengers</option>
+              <option>4+ Passengers</option>
+              <option>Group (6+)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Destination Address</label>
+          <input type="text" id="destination" placeholder="Drop-off address or hotel name">
+        </div>
+        <div class="form-group">
+          <label>Special Instructions (Optional)</label>
+          <textarea id="notes" rows="3" placeholder="Any specific requirements, security level, protocol needs..."></textarea>
+        </div>
+        <div class="form-footer">
+          <button class="btn-back" onclick="goToStep(1)">← Back</button>
+          <button class="btn-form" style="flex:1" onclick="goToStep(3)">Continue → Choose Vehicle</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Vehicle -->
+      <div class="form-step" id="step3">
+        <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Select Your Vehicle</div>
+        <div class="vehicle-options">
+          <div class="vehicle-option selected" onclick="selectVehicle(this,'Toyota Prado SUV','₦0 (included)')">
+            <div class="vehicle-info">
+              <div class="vehicle-icon">🚙</div>
+              <div>
+                <div class="vehicle-name">Toyota Prado SUV</div>
+                <div class="vehicle-cap">Up to 4 passengers · Standard escort</div>
+              </div>
+            </div>
+            <div class="vehicle-price">INCLUDED</div>
+          </div>
+          <div class="vehicle-option" onclick="selectVehicle(this,'Mercedes-Benz GLE','+ ₦25,000')">
+            <div class="vehicle-info">
+              <div class="vehicle-icon">🏎️</div>
+              <div>
+                <div class="vehicle-name">Mercedes-Benz GLE</div>
+                <div class="vehicle-cap">Up to 4 passengers · Executive luxury</div>
+              </div>
+            </div>
+            <div class="vehicle-price">+₦25K</div>
+          </div>
+          <div class="vehicle-option" onclick="selectVehicle(this,'Armoured Vehicle','+ ₦80,000')">
+            <div class="vehicle-info">
+              <div class="vehicle-icon">🔒</div>
+              <div>
+                <div class="vehicle-name">Armoured SUV</div>
+                <div class="vehicle-cap">Up to 4 passengers · Ballistic protection</div>
+              </div>
+            </div>
+            <div class="vehicle-price">+₦80K</div>
+          </div>
+          <div class="vehicle-option" onclick="selectVehicle(this,'Executive Minivan','+ ₦15,000')">
+            <div class="vehicle-info">
+              <div class="vehicle-icon">🚐</div>
+              <div>
+                <div class="vehicle-name">Executive Minivan</div>
+                <div class="vehicle-cap">Up to 7 passengers · Group travel</div>
+              </div>
+            </div>
+            <div class="vehicle-price">+₦15K</div>
+          </div>
+          <div class="vehicle-option" onclick="selectVehicle(this,'Security Convoy (2 vehicles)','+ ₦120,000')">
+            <div class="vehicle-info">
+              <div class="vehicle-icon">🚓</div>
+              <div>
+                <div class="vehicle-name">Security Convoy (2 vehicles)</div>
+                <div class="vehicle-cap">Full escort · Maximum security detail</div>
+              </div>
+            </div>
+            <div class="vehicle-price">+₦120K</div>
+          </div>
+        </div>
+        <div class="form-footer">
+          <button class="btn-back" onclick="goToStep(2)">← Back</button>
+          <button class="btn-form" style="flex:1" onclick="goToStep(4)">Review & Confirm →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Confirm -->
+      <div class="form-step" id="step4">
+        <div class="order-summary">
+          <div class="summary-title">Booking Summary</div>
+          <div class="summary-row"><span>Service</span><span id="s-service">Airport Pickup</span></div>
+          <div class="summary-row"><span>Vehicle</span><span id="s-vehicle">Toyota Prado SUV</span></div>
+          <div class="summary-row"><span>Passenger</span><span id="s-name">—</span></div>
+          <div class="summary-row"><span>Date & Time</span><span id="s-datetime">—</span></div>
+          <div class="summary-row"><span>Airport</span><span id="s-airport">—</span></div>
+          <div class="summary-row"><span>Destination</span><span id="s-dest">—</span></div>
+          <div class="summary-row total"><span>Estimated Total</span><span id="s-total">₦45,000</span></div>
+        </div>
+        <div class="form-group">
+          <label>Payment Preference</label>
+          <select>
+            <option>Bank Transfer (upon confirmation)</option>
+            <option>Cash on Arrival</option>
+            <option>POS / Card Payment</option>
+            <option>Corporate Invoice</option>
+          </select>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:20px;line-height:1.7;">By confirming, a VIP Protocol coordinator will contact you within <strong style="color:var(--gold)">30 minutes</strong> to finalize your booking. All details are kept strictly confidential.</p>
+        <div class="form-footer">
+          <button class="btn-back" onclick="goToStep(3)">← Back</button>
+          <button class="btn-form" style="flex:1" onclick="submitBooking()">✦ Confirm Booking</button>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="success-state" id="successState">
+        <div class="success-icon">✅</div>
+        <div class="success-title">Booking Received!</div>
+        <div class="booking-ref">REF: <span id="bookingRef"></span></div>
+        <p class="success-msg">Your VIP Protocol coordinator will contact you within <strong style="color:var(--gold)">30 minutes</strong> to confirm all details. Please keep your phone available.</p>
+        <br>
+        <a href="#" onclick="resetBooking()" style="color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase;">+ Make Another Booking</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section class="fleet-section" id="fleet">
+  <div class="section-label">Our Fleet</div>
+  <h2 class="section-title reveal">Vehicles Fit for<br><em>Heads of State</em></h2>
+
+  <div class="fleet-grid reveal">
+    <div class="fleet-card">
+      <div class="fleet-emoji">🚙</div>
+      <div class="fleet-card-inner">
+        <h3 class="fleet-name">Executive SUVs</h3>
+        <p class="fleet-desc">Toyota Prado, Land Cruiser & Mercedes GLE — the backbone of our daily executive transport operations.</p>
+        <span class="fleet-tag">Available 24/7</span>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <div class="fleet-emoji">🔒</div>
+      <div class="fleet-card-inner">
+        <h3 class="fleet-name">Armoured Vehicles</h3>
+        <p class="fleet-desc">B6/B7 ballistic protection rated vehicles for clients requiring maximum security assurance.</p>
+        <span class="fleet-tag">By Request</span>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <div class="fleet-emoji">🏎️</div>
+      <div class="fleet-card-inner">
+        <h3 class="fleet-name">Luxury Sedans</h3>
+        <p class="fleet-desc">Mercedes S-Class, BMW 7 Series and equivalents for corporate and diplomatic arrivals.</p>
+        <span class="fleet-tag">Premium Tier</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title reveal">Four Steps to a<br><em>Flawless Arrival</em></h2>
+
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="process-dot">01</div>
+      <h4 class="process-step-title">Book Online</h4>
+      <p class="process-step-desc">Complete our quick booking form or call our 24/7 operations line to reserve your service.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">02</div>
+      <h4 class="process-step-title">Confirmation</h4>
+      <p class="process-step-desc">A coordinator contacts you within 30 minutes to confirm all details and assign your team.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">03</div>
+      <h4 class="process-step-title">We Deploy</h4>
+      <p class="process-step-desc">Your protocol officer and vehicle are dispatched, tracking your flight in real-time.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">04</div>
+      <h4 class="process-step-title">Smooth Arrival</h4>
+      <p class="process-step-desc">You're met, escorted through all formalities, and delivered safely to your destination.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-label">Client Voices</div>
+  <h2 class="section-title reveal">Trusted by<br><em>The Influential</em></h2>
+
+  <div class="testimonials-grid reveal">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">From the moment I landed at MMIA, everything was seamless. My officer was at the gate, luggage handled, and I was in my vehicle before anyone else had collected their bags.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AC</div>
+        <div>
+          <div class="author-name">Adeola C.</div>
+          <div class="author-role">Managing Director, Lagos</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">I've used protocol services in London, Dubai and Johannesburg. VIP Protocol Nigeria honestly rivals them all. Professional, discreet, and genuinely first-class treatment.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">KO</div>
+        <div>
+          <div class="author-name">Kingsley O.</div>
+          <div class="author-role">International Business Executive</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Our delegation visited Nigeria for a summit. VIP Protocol handled every movement — from the tarmac to the venue — with military precision. Highly recommended.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">DM</div>
+        <div>
+          <div class="author-name">Dr. Musa D.</div>
+          <div class="author-role">Government Delegation, Abuja</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip reveal">
+  <h2>READY TO EXPERIENCE<br>THE DIFFERENCE?</h2>
+  <a href="#booking" class="btn-dark">Book Your Service Now →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">VIPPROTOCOL</div>
+      <p class="footer-tagline">Nigeria's most trusted name in VIP airport protocol, executive transportation and close protection services.</p>
+      <div class="footer-contact">
+        <a href="tel:+2340000000000">📞 +234 000 000 0000</a>
+        <a href="mailto:info@vipprotocol.ng">✉️ info@vipprotocol.ng</a>
+        <a href="#">📍 Lagos · Abuja · Port Harcourt</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Airport Pickup</a></li>
+        <li><a href="#">Armed Escort</a></li>
+        <li><a href="#">Car Rental</a></li>
+        <li><a href="#">VIP Lounge</a></li>
+        <li><a href="#">Interstate Escort</a></li>
+        <li><a href="#">Event Security</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Fleet</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Corporate Accounts</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Coverage</div>
+      <ul class="footer-links">
+        <li><a href="#">Lagos (MMIA)</a></li>
+        <li><a href="#">Abuja (NAIA)</a></li>
+        <li><a href="#">Port Harcourt</a></li>
+        <li><a href="#">Kano</a></li>
+        <li><a href="#">Enugu</a></li>
+        <li><a href="#">All Major Cities</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 VIP Protocol. All rights reserved.</p>
+    <p>Privacy Policy · Terms of Service · Confidentiality Agreement</p>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .service-option, .vehicle-option, .service-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; ring.style.transform = 'scale(1.5)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; });
+  });
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Form state
+  let selectedService = 'Airport Pickup';
+  let selectedServicePrice = 45000;
+  let selectedVehicle = 'Toyota Prado SUV';
+  let vehicleExtra = 0;
+  let currentStep = 1;
+
+  function selectService(el, name, price) {
+    document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedService = name;
+    selectedServicePrice = parseInt(price.replace(/[^0-9]/g,'')) || 45000;
+  }
+
+  function selectVehicle(el, name, extra) {
+    document.querySelectorAll('.vehicle-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedVehicle = name;
+    const match = extra.match(/\d[\d,]*/);
+    vehicleExtra = match ? parseInt(match[0].replace(',','')) : 0;
+  }
+
+  function goToStep(n) {
+    document.getElementById('step' + currentStep).classList.remove('active');
+    document.getElementById('stepBtn' + currentStep).classList.remove('active');
+    document.getElementById('stepBtn' + currentStep).classList.add('done');
+
+    currentStep = n;
+    document.getElementById('step' + n).classList.add('active');
+    document.getElementById('stepBtn' + n).classList.add('active');
+    document.getElementById('stepBtn' + n).classList.remove('done');
+
+    if (n === 4) populateSummary();
+    document.getElementById('bookingForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function populateSummary() {
+    const name = document.getElementById('fullName').value || '—';
+    const date = document.getElementById('serviceDate').value || '—';
+    const time = document.getElementById('serviceTime').value || '—';
+    const airport = document.getElementById('airport').value || '—';
+    const dest = document.getElementById('destination').value || '—';
+    const total = (selectedServicePrice + vehicleExtra).toLocaleString();
+
+    document.getElementById('s-service').textContent = selectedService;
+    document.getElementById('s-vehicle').textContent = selectedVehicle;
+    document.getElementById('s-name').textContent = name;
+    document.getElementById('s-datetime').textContent = date + (time !== '—' ? ' @ ' + time : '');
+    document.getElementById('s-airport').textContent = airport;
+    document.getElementById('s-dest').textContent = dest;
+    document.getElementById('s-total').textContent = '₦' + total;
+  }
+
+  function submitBooking() {
+    const ref = 'VIP-' + Date.now().toString(36).toUpperCase().slice(-6);
+    document.getElementById('bookingRef').textContent = ref;
+
+    for(let i=1;i<=4;i++){
+      document.getElementById('step'+i).classList.remove('active');
+      document.getElementById('stepBtn'+i).classList.add('done');
+      document.getElementById('stepBtn'+i).classList.remove('active');
+    }
+    document.getElementById('successState').classList.add('show');
+  }
+
+  function resetBooking() {
+    document.getElementById('successState').classList.remove('show');
+    currentStep = 1;
+    for(let i=1;i<=4;i++){
+      document.getElementById('stepBtn'+i).classList.remove('active','done');
+    }
+    document.getElementById('step1').classList.add('active');
+    document.getElementById('stepBtn1').classList.add('active');
+  }
+
+  // Mobile menu placeholder
+  function toggleMenu() {
+    alert('Mobile navigation — fully implementable on request.');
+  }
+
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('serviceDate').min = today;
+</script>
+</body>
+</html>
